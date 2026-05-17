@@ -1,7 +1,8 @@
 {
-  "name": "M2-debug",
+  "name": "m2-debug",
   "displayName": "M2 Debugger",
   "description": "A Macaulay2 Debugger extension for VSCode",
+  "publisher": "m2",
   "version": "0.0.1",
   "engines": {
     "vscode": "^1.119.0"
@@ -9,21 +10,44 @@
   "categories": [
     "Other"
   ],
-  "activationEvents": [],
+  "activationEvents": ["onDebug","onCommand:extension.m2-debug.getProgramName"],
   "main": "./dist/extension.js",
   "contributes": {
     "commands": [
       {
-        "command": "M2-debug.helloWorld",
+        "command": "m2-debug.helloWorld",
         "title": "Hello World"
       }
     ],
     "debuggers": [
       {
-        "type" : "Macaulay2",
+        "type": "m2debug",
+        "label": "Macaulay2 Debugger",
         "languages": [
-          "Macaulay2"
-        ]
+          "macaulay2"
+        ],
+        "configurationAttributes": {
+          "launch":{
+            "required": ["program"],
+            "properties": {
+              "program": {
+                "type": "string",
+                "description": "Path to a Macaulay2 file",
+                "default": "${workspaceFolder}/${command:AskForProgramName}"
+              }
+            }
+          }
+        },
+        "initialConfigurations": [
+          {
+            "type": "m2debug",
+            "request": "launch",
+            "name": "Ask for file name",
+            "program": "${workspaceFolder}/${command:AskForProgramName}"
+          }],
+        "variables": {
+          "AskForProgramName": "extension.m2-debug.getProgramName"
+        }
       }
     ]
   },
